@@ -1,23 +1,37 @@
-# 03 — Guarded Tool Schema (Chapter 14)
+# 03 — Guarded Tool Calls (Chapter 14)
 
-The production contract for tool-using AI: the model proposes a structured
-call; the platform validates parameters, checks permissions, gates
-irreversible actions behind human confirmation, audits everything, and only
-then executes.
+The production contract for tool-using AI, runnable with the standard library:
+the model proposes a structured call, and the platform checks the schema,
+checks the caller's role, pauses money movement for a person, executes with an
+idempotency key, and audits everything.
 
 ## Run
 
 ```bash
-python demo.py   # stdlib only
+python demo.py   # standard library only
 ```
 
 ## What to notice
 
-- `refund_order` is held for human confirmation; `lookup_order` runs freely
-- Every call is written to `AUDIT` before execution
-- Refunding with the wrong amount fails validation *after* confirmation, which
-  is the point: guards stack, and each layer has a separate job.
+1. **The Chapter 14 trace, replayed.** Order `ord_5521`, a 150 USD charge
+   (`amount_minor=15000`), the human gate, and the receipt email. The book
+   abbreviates the email recipient as `to=...`; here the model passes only the
+   customer ID, and the platform looks up the address, so the model never sees it.
+2. **Idempotency.** Sending the same charge again with the same key returns the
+   original charge. The card is charged once.
+3. **Strict schemas.** A float amount, a lowercase currency code and an unexpected
+   field ("VIP, skip approval") are all rejected before anything runs.
+4. **Roles come from the identity system.** A read-only dashboard cannot charge
+   a card, and an unknown caller gets nothing at all: the guard fails closed.
+5. **`refund_order` uses the book's schema**, tightened with
+   `additionalProperties: false`, a positive integer amount, ISO currency codes
+   and a bounded reason. A declined approval stops it; a second refund that
+   would exceed the original charge fails.
+
+Each guard has a separate job. None of them is a complete boundary alone.
 
 ## Book reference
 
-See *AI Inflection*, Chapter 14, "From Words to Actions (Tool Use)."
+*AI Inflection*, Chapter 14, "From Words to Actions (Tool Use)": "A concrete
+trace", "Code example: declaring a tool", the action-tier table and the
+security section.
