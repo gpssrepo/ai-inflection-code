@@ -1,0 +1,9 @@
+{
+  "name": "ai-inflection-01-bpe-tokenization",
+  "private": true,
+  "description": "Chapter 10 tokenization demo; the cl100k_base vocabulary is bundled, so no download is needed at run time",
+  "type": "module",
+  "scripts": { "start": "node demo.mjs" },
+  "dependencies": { "js-tiktoken": "^1.0.21" },
+  "license": "MIT"
+}
