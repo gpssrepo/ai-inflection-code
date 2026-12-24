@@ -14,9 +14,11 @@ python demo.py   # standard library only
 ## What to notice
 
 1. **The Chapter 14 trace, replayed.** Order `ord_5521`, a 150 USD charge
-   (`amount_minor=15000`), the human gate, and the receipt email. The book
-   abbreviates the email recipient as `to=...`; here the model passes only the
-   customer ID, and the platform looks up the address, so the model never sees it.
+   (`amount_minor=15000`), the human gate, and the receipt email. In the book,
+   `get_customer` returns the email address (shown as `"..."`) and the model
+   passes it on as `to=...`. Here the model passes only the customer ID and the
+   platform looks up the address, so the model never sees it. That is the safer
+   design when you control the tool.
 2. **Idempotency.** Sending the same charge again with the same key returns the
    original charge. The card is charged once.
 3. **Strict schemas.** A float amount, a lowercase currency code and an unexpected
