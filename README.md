@@ -25,7 +25,8 @@ python 03-tool-schema/demo.py     # standard library only
 ```
 
 Example 01 downloads the `cl100k_base` vocabulary on first run, so it needs
-internet access once.
+internet access once. If that is blocked, `01-bpe-tokenization/demo.mjs` does the
+same thing in Node.js with the vocabulary bundled (`npm install && node demo.mjs`).
 
 ## Repository layout
 
